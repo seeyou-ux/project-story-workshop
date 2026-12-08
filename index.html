@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>项目故事工坊 · 把已有项目整理成能投递的故事和作品集</title>
+    <meta
+      name="description"
+      content="帮助大学生把课设、实践、个人开发项目整理成项目故事、作品集和岗位简历条目。"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // 启动探针：页面白屏时把错误直接显示在底部，方便反馈
+      window.addEventListener(
+        "error",
+        function (e) {
+          var el = document.getElementById("boot-error");
+          if (!el) {
+            el = document.createElement("pre");
+            el.id = "boot-error";
+            el.style.cssText =
+              "position:fixed;left:0;right:0;bottom:0;max-height:40vh;overflow:auto;" +
+              "background:#7f1d1d;color:#fff;font-size:12px;line-height:1.6;padding:12px 16px;margin:0;white-space:pre-wrap;z-index:9999";
+            document.body.appendChild(el);
+          }
+          el.textContent +=
+            (e.message || "资源加载失败") +
+            (e.target && e.target.src ? " ← " + e.target.src : "") +
+            "\n";
+        },
+        true
+      );
+      setTimeout(function () {
+        var root = document.getElementById("root");
+        if (root && !root.children.length && !document.getElementById("boot-error")) {
+          var el = document.createElement("div");
+          el.id = "boot-error";
+          el.style.cssText =
+            "position:fixed;left:0;right:0;bottom:0;background:#7f1d1d;color:#fff;" +
+            "font-size:13px;line-height:1.6;padding:12px 16px;z-index:9999";
+          el.textContent =
+            "页面脚本未能启动（无显式报错）。请确认地址栏是终端显示的 http://localhost:端口 地址，并检查是否开启了系统代理。";
+          document.body.appendChild(el);
+        }
+      }, 3000);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
